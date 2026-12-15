@@ -37,7 +37,7 @@ export default function TopHeader({ activePage, backendMode, onSearch, onOpenPal
           {PAGE_TITLES[activePage] ?? activePage}
         </h1>
         <span className="text-sg-border-2">·</span>
-        <span className="text-xs text-sg-muted hidden sm:inline">AI Safety Operations</span>
+        <span className="text-xs text-sg-muted hidden sm:inline">EYEON · Incident Intelligence</span>
       </div>
 
       {/* Search trigger */}

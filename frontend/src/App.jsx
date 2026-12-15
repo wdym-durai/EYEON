@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Root Application
+ * EYEON — Root Application
  *
  * Orchestrates sidebar navigation, top header, page routing,
  * shared incident state, command palette, and toast notifications.
@@ -126,7 +126,7 @@ export default function App() {
 
         {/* Disclaimer banner */}
         <div className="bg-amber-950/60 border-b border-amber-900/60 px-5 py-1.5 text-xs text-amber-400/80 text-center flex-shrink-0">
-          ⚠ Flags <strong>potentially concerning events</strong> for human verification only.
+          ⚠ EYEON flags <strong>potentially concerning events</strong> for human verification only.
           Does <strong>not</strong> automatically determine criminal activity or dispatch emergency services.
         </div>
 

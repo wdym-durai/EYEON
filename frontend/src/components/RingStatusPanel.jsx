@@ -116,7 +116,7 @@ export default function RingStatusPanel() {
             {/* Link status message */}
             {linkedCount === 0 && unclaimedCount === 0 && (
               <div className="text-xs text-gray-500 bg-sg-dark rounded px-3 py-2">
-                Ring account is not currently linked to SentinelGrid.
+                Ring account is not currently linked to EYEON.
                 Ring API integration is configured and ready for a linked account.
               </div>
             )}

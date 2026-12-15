@@ -17,15 +17,19 @@ export default function Sidebar({ activePage, onNavigate }) {
   return (
     <aside className={`flex-shrink-0 h-screen bg-sg-panel border-r border-sg-border flex flex-col transition-all duration-200 ${collapsed ? 'w-14' : 'w-56'}`}>
 
-      {/* Logo */}
+      {/* EYEON Logo */}
       <div className="flex items-center gap-3 px-4 py-4 border-b border-sg-border min-h-[60px]">
-        <div className="w-7 h-7 rounded-lg bg-cyan-600 flex items-center justify-center flex-shrink-0 shadow-glow-cyan">
-          <Icon name="shield" className="w-4 h-4 text-white" />
+        {/* Eye icon mark */}
+        <div className="w-7 h-7 rounded-lg bg-cyan-600 flex items-center justify-center flex-shrink-0 shadow-glow-cyan flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4" stroke="white" strokeWidth="2">
+            <ellipse cx="12" cy="12" rx="9" ry="6" />
+            <circle cx="12" cy="12" r="2.5" fill="white" stroke="none" />
+          </svg>
         </div>
         {!collapsed && (
           <div className="overflow-hidden">
-            <div className="text-sm font-bold text-white leading-tight tracking-wide">SentinelGrid</div>
-            <div className="text-xs text-sg-muted leading-tight">Safety Ops</div>
+            <div className="text-sm font-bold text-white leading-tight tracking-widest">EYEON</div>
+            <div className="text-xs text-sg-muted leading-tight">Incident Intelligence</div>
           </div>
         )}
       </div>
