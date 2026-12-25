@@ -29,25 +29,25 @@ function Clock() {
 
 export default function TopHeader({ activePage, backendMode, onSearch, onOpenPalette, openCount = 0 }) {
   return (
-    <header className="h-[60px] bg-sg-panel border-b border-sg-border flex items-center gap-4 px-5 flex-shrink-0">
+    <header className="h-[60px] bg-sg-panel/60 backdrop-blur-xl border-b border-sg-border flex items-center gap-4 px-5 flex-shrink-0">
 
       {/* Page title */}
-      <div className="flex items-center gap-2 flex-1 min-w-0">
-        <h1 className="text-sm font-semibold text-sg-text truncate">
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
+        <h1 className="text-sm font-semibold text-sg-text truncate tracking-tight">
           {PAGE_TITLES[activePage] ?? activePage}
         </h1>
-        <span className="text-sg-border-2">·</span>
-        <span className="text-xs text-sg-muted hidden sm:inline">EYE ON · Incident Intelligence</span>
+        <span className="text-sg-subtle">/</span>
+        <span className="text-xs text-sg-muted hidden sm:inline tracking-wide">EYE ON · Incident Intelligence</span>
       </div>
 
       {/* Search trigger */}
       <button
         onClick={onOpenPalette}
-        className="hidden md:flex items-center gap-2 bg-sg-dark border border-sg-border rounded-lg px-3 py-1.5 text-xs text-sg-muted hover:border-sg-border-2 hover:text-sg-text transition-colors w-44"
+        className="hidden md:flex items-center gap-2 bg-sg-dark/60 border border-sg-border rounded-xl px-3.5 py-1.5 text-xs text-sg-muted hover:border-sg-border-2 hover:text-sg-text hover:shadow-inner-glow transition-all duration-150 w-48 backdrop-blur-sm"
       >
         <Icon name="search" className="w-3.5 h-3.5" />
         <span className="flex-1 text-left">Search...</span>
-        <kbd className="text-sg-subtle text-xs">⌘K</kbd>
+        <kbd className="text-sg-subtle text-[10px] border border-sg-border rounded px-1.5 py-0.5 font-mono">⌘K</kbd>
       </button>
 
       {/* Clock */}
@@ -70,12 +70,12 @@ export default function TopHeader({ activePage, backendMode, onSearch, onOpenPal
       )}
 
       {/* Mode badge */}
-      <span className="hidden sm:inline text-xs font-mono px-2 py-1 rounded border border-sg-border bg-sg-dark text-sg-muted">
+      <span className="hidden sm:inline text-[11px] font-mono px-2.5 py-1 rounded-full border border-sg-border-2 bg-sg-dark/60 text-sg-muted backdrop-blur-sm">
         {backendMode === 'connecting...' ? 'CONNECTING' : backendMode.toUpperCase()}
       </span>
 
       {/* Prototype badge */}
-      <span className="text-xs font-mono px-2 py-1 rounded border border-yellow-800 bg-yellow-950 text-yellow-400">
+      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-yellow-500/30 bg-yellow-500/10 text-yellow-300 backdrop-blur-sm">
         PROTOTYPE
       </span>
 

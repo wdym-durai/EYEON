@@ -225,7 +225,7 @@ export default function IncidentsPage({ incidents, loading, onUpdate }) {
               <tbody>
                 {paged.map(inc => (
                   <tr key={inc.id} onClick={() => setSelected(inc)}
-                    className="border-b border-sg-border hover:bg-sg-hover transition-colors cursor-pointer">
+                    className="border-b border-sg-border hover:bg-sg-hover/70 transition-colors duration-150 cursor-pointer">
                     <td className="px-4 py-3 text-xs font-mono text-sg-muted">{inc.id.slice(-8)}</td>
                     <td className="px-4 py-3 text-sm text-sg-text max-w-40 truncate">{inc.title}</td>
                     <td className="px-4 py-3 text-xs text-sg-muted max-w-32 truncate">{inc.location?.label ?? '—'}</td>

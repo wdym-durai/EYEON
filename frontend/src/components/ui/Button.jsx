@@ -1,17 +1,17 @@
 import React from 'react';
 
 const VARIANTS = {
-  primary:   'bg-cyan-600 hover:bg-cyan-500 text-white border-transparent shadow-glow-cyan',
-  secondary: 'bg-sg-elevated hover:bg-sg-hover text-sg-text border-sg-border-2',
-  danger:    'bg-red-700 hover:bg-red-600 text-white border-transparent',
-  success:   'bg-emerald-700 hover:bg-emerald-600 text-white border-transparent',
-  ghost:     'bg-transparent hover:bg-sg-hover text-sg-muted border-transparent',
-  demo:      'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white border-transparent shadow-glow-cyan',
+  primary:   'bg-accent-grad hover:brightness-110 text-white border-transparent shadow-glow-cyan',
+  secondary: 'bg-sg-elevated/70 hover:bg-sg-hover text-sg-text border-sg-border-2 backdrop-blur-sm',
+  danger:    'bg-red-700/90 hover:bg-red-600 text-white border-transparent',
+  success:   'bg-emerald-700/90 hover:bg-emerald-600 text-white border-transparent shadow-glow-green',
+  ghost:     'bg-transparent hover:bg-sg-hover/60 text-sg-muted hover:text-sg-text border-transparent',
+  demo:      'bg-accent-grad hover:brightness-110 text-white border-transparent shadow-glow-cyan',
 };
 
 const SIZES = {
   xs: 'px-2.5 py-1 text-xs',
-  sm: 'px-3 py-1.5 text-xs',
+  sm: 'px-3.5 py-1.5 text-xs',
   md: 'px-4 py-2 text-sm',
   lg: 'px-5 py-2.5 text-sm font-semibold',
 };
@@ -31,10 +31,10 @@ export default function Button({
     <button
       disabled={disabled || loading}
       className={`
-        inline-flex items-center justify-center gap-2 rounded-lg border
+        inline-flex items-center justify-center gap-2 rounded-xl border
         font-medium transition-all duration-150 cursor-pointer
         disabled:opacity-40 disabled:cursor-not-allowed
-        focus:outline-none focus:ring-2 focus:ring-cyan-500/40
+        focus:outline-none focus:ring-2 focus:ring-cyan-400/40 focus:ring-offset-1 focus:ring-offset-sg-dark
         ${v} ${s} ${className}
       `}
       {...props}

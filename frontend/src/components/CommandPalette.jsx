@@ -41,7 +41,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onDemo, onSi
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 palette-backdrop" onClick={onClose}>
       <div
-        className="w-full max-w-lg bg-sg-panel border border-sg-border-2 rounded-2xl shadow-elevated overflow-hidden animate-fade-in"
+        className="w-full max-w-lg bg-sg-panel/80 backdrop-blur-2xl border border-sg-border-2 rounded-2xl shadow-elevated overflow-hidden animate-fade-in"
         onClick={e => e.stopPropagation()}
       >
         {/* Input */}

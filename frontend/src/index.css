@@ -8,61 +8,67 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background-color: #0d1117;
-  color: #e2e8f0;
+  background-color: #0b0f1c;
+  /* Aurora intelligence — subtle blue/purple radial lighting */
+  background-image:
+    radial-gradient(ellipse 90% 55% at 15% -12%, rgba(59,130,246,0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% -8%, rgba(139,92,246,0.11), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(34,211,238,0.06), transparent 60%);
+  background-attachment: fixed;
+  color: #e6edf7;
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
 }
 
 /* ── Scrollbar ─────────────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #1e2a3a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #243040; }
+::-webkit-scrollbar-thumb { background: #1c2940; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #263652; }
 
-/* ── Map container ─────────────────────────────────────────────────────────── */
+/* ── Map ───────────────────────────────────────────────────────────────────── */
 .map-container {
   height: 240px;
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow: hidden;
   z-index: 0;
+  border: 1px solid #1c2940;
 }
+.leaflet-tile { filter: brightness(0.72) saturate(0.55) hue-rotate(185deg) contrast(0.95); }
+.leaflet-container { background: #0b0f1c; }
 
-/* ── Leaflet dark overlay ──────────────────────────────────────────────────── */
-.leaflet-tile { filter: brightness(0.75) saturate(0.6) hue-rotate(180deg); }
-.leaflet-container { background: #0d1117; }
-
-/* ── LIVE dot pulse ────────────────────────────────────────────────────────── */
+/* ── LIVE pulse ────────────────────────────────────────────────────────────── */
 @keyframes live-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
-  50%       { opacity: 0.8; box-shadow: 0 0 0 5px rgba(239,68,68,0); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(248,113,113,0.55); }
+  50%      { opacity: 0.85; box-shadow: 0 0 0 5px rgba(248,113,113,0); }
 }
 .live-dot { animation: live-pulse 1.6s ease-in-out infinite; }
 
 /* ── Cyan accent pulse ─────────────────────────────────────────────────────── */
 @keyframes cyan-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(6,182,212,0.4); }
-  50%       { box-shadow: 0 0 0 6px rgba(6,182,212,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.45); }
+  50%      { box-shadow: 0 0 0 7px rgba(34,211,238,0); }
 }
-.cyan-dot { animation: cyan-pulse 2s ease-in-out infinite; }
+.cyan-dot { animation: cyan-pulse 2.2s ease-in-out infinite; }
 
-/* ── Skeleton loading ──────────────────────────────────────────────────────── */
+/* ── Skeleton shimmer ─────────────────────────────────────────────────────── */
 @keyframes shimmer {
   0%   { background-position: -400px 0; }
   100% { background-position: 400px 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, #161f2e 25%, #1e2a3a 50%, #161f2e 75%);
+  background: linear-gradient(90deg, #162033 25%, #1c2940 50%, #162033 75%);
   background-size: 800px 100%;
-  animation: shimmer 1.5s infinite;
-  border-radius: 4px;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
 }
 
-/* ── Toast slide-in ────────────────────────────────────────────────────────── */
+/* ── Toast ─────────────────────────────────────────────────────────────────── */
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(12px) scale(0.97); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -74,12 +80,12 @@ body {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.page-enter { animation: page-fade 0.2s ease-out forwards; }
+.page-enter { animation: page-fade 0.22s ease-out forwards; }
 
 /* ── Command palette backdrop ──────────────────────────────────────────────── */
 .palette-backdrop {
-  backdrop-filter: blur(4px);
-  background: rgba(8,12,24,0.7);
+  backdrop-filter: blur(8px) saturate(0.85);
+  background: rgba(7,11,20,0.72);
 }
 
 /* ── Reduced motion ────────────────────────────────────────────────────────── */

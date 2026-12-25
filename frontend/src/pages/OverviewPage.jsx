@@ -7,22 +7,22 @@ import MapView from '../components/MapView';
 
 function KpiCard({ label, value, icon, color, sub }) {
   const colors = {
-    orange: 'text-orange-400 bg-orange-950/40 border-orange-900',
-    emerald:'text-emerald-400 bg-emerald-950/40 border-emerald-900',
-    slate:  'text-slate-400 bg-slate-800/40 border-slate-700',
-    cyan:   'text-cyan-400 bg-cyan-950/40 border-cyan-900',
-    violet: 'text-violet-400 bg-violet-950/40 border-violet-900',
+    orange: { icon: 'text-orange-300 bg-orange-500/12 border-orange-500/25', ring: 'border-orange-500/20' },
+    emerald:{ icon: 'text-emerald-300 bg-emerald-500/12 border-emerald-500/25', ring: 'border-emerald-500/20' },
+    slate:  { icon: 'text-slate-300 bg-slate-500/12 border-slate-500/25', ring: 'border-slate-500/20' },
+    cyan:   { icon: 'text-cyan-300 bg-cyan-500/12 border-cyan-500/25', ring: 'border-cyan-500/20' },
+    violet: { icon: 'text-violet-300 bg-violet-500/12 border-violet-500/25', ring: 'border-violet-500/20' },
   };
   const c = colors[color] ?? colors.cyan;
   return (
-    <div className={`flex items-center gap-4 p-4 rounded-xl border ${c} animate-fade-in`}>
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${c} border`}>
+    <div className={`relative flex items-center gap-4 p-4 rounded-2xl border ${c.ring} bg-sg-panel/60 backdrop-blur-xl bg-panel-glass shadow-card hover:border-sg-border-2 hover:-translate-y-0.5 transition-all duration-200 animate-fade-in`}>
+      <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${c.icon}`}>
         <Icon name={icon} className="w-5 h-5" />
       </div>
-      <div>
-        <div className="text-2xl font-bold text-sg-text leading-none">{value}</div>
-        <div className="text-xs text-sg-muted mt-0.5">{label}</div>
-        {sub && <div className="text-xs text-sg-subtle mt-0.5">{sub}</div>}
+      <div className="min-w-0">
+        <div className="text-2xl font-bold text-sg-text leading-none tabular-nums tracking-tight">{value}</div>
+        <div className="text-xs text-sg-muted mt-1 truncate">{label}</div>
+        {sub && <div className="text-[11px] text-sg-subtle mt-0.5">{sub}</div>}
       </div>
     </div>
   );
@@ -62,7 +62,7 @@ function RecentIncidentRow({ incident, onSelect }) {
   return (
     <tr
       onClick={() => onSelect(incident)}
-      className="border-b border-sg-border hover:bg-sg-hover transition-colors cursor-pointer"
+      className="border-b border-sg-border hover:bg-sg-hover/70 transition-colors duration-150 cursor-pointer"
     >
       <td className="px-4 py-2.5 text-xs font-mono text-sg-muted">{incident.id.slice(-8)}</td>
       <td className="px-4 py-2.5 text-sm text-sg-text">{incident.title}</td>
@@ -88,11 +88,11 @@ export default function OverviewPage({ incidents, loading, onNavigate, onStartDe
     <div className="flex flex-col gap-5 p-5 page-enter">
 
       {/* Hero header */}
-      <div className="flex items-start justify-between">
+      <div className="relative flex items-start justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-sg-text tracking-tight">EYE ON</h2>
-          <p className="text-sm text-sg-muted mt-0.5">AI-Powered Public Safety &amp; Incident Intelligence · <span className="text-sg-subtle">Situational awareness. Human-led response.</span></p>
-          <div className="mt-2">
+          <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-accent-grad tracking-tight">EYE ON</h2>
+          <p className="text-sm text-sg-muted mt-1">AI-Powered Public Safety &amp; Incident Intelligence · <span className="text-sg-subtle">Situational awareness. Human-led response.</span></p>
+          <div className="mt-2.5">
             <Badge variant="mock">LOCAL MOCK MODE — DEMO DATA</Badge>
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function OverviewPage({ incidents, loading, onNavigate, onStartDe
       </Card>
 
       {/* Disclaimer */}
-      <div className="text-xs text-sg-subtle bg-sg-panel border border-sg-border rounded-lg px-4 py-3 leading-relaxed">
+      <div className="text-xs text-sg-subtle bg-sg-panel/60 backdrop-blur-xl border border-sg-border rounded-2xl px-4 py-3 leading-relaxed shadow-card">
         ⚠ EYE ON flags predefined safety-related events for <strong className="text-sg-muted">human verification only</strong>.
         It does not automatically determine criminal activity, dispatch emergency services, or guarantee crime prevention.
         All data shown is simulated for demonstration purposes.

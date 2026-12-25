@@ -108,7 +108,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-sg-dark text-sg-text overflow-hidden">
+    <div className="flex h-screen bg-sg-dark bg-aurora text-sg-text overflow-hidden">
 
       {/* ── Sidebar ── */}
       <Sidebar activePage={page} onNavigate={setPage} />
@@ -125,7 +125,7 @@ export default function App() {
         />
 
         {/* Disclaimer banner */}
-        <div className="bg-amber-950/60 border-b border-amber-900/60 px-5 py-1.5 text-xs text-amber-400/80 text-center flex-shrink-0">
+        <div className="bg-amber-500/6 border-b border-amber-500/15 px-5 py-1.5 text-xs text-amber-300/80 text-center flex-shrink-0 backdrop-blur-sm">
           ⚠ EYE ON flags <strong>potentially concerning events</strong> for human verification only.
           Does <strong>not</strong> automatically determine criminal activity or dispatch emergency services.
         </div>

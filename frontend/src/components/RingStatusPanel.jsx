@@ -48,7 +48,7 @@ export default function RingStatusPanel() {
     <div className="bg-sg-panel border border-sg-border rounded-lg overflow-hidden">
 
       {/* Header row */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-sg-border bg-blue-950/40">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-sg-border/80 bg-blue-500/8">
         <div className="flex items-center gap-2">
           {/* Ring logo-like indicator */}
           <span className="text-sm">💍</span>
@@ -64,10 +64,10 @@ export default function RingStatusPanel() {
             <span className="text-xs text-red-400 font-mono">⚠ unavailable</span>
           )}
           {status !== null && !error && (
-            <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
+            <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${
               isConfigured
-                ? 'bg-blue-950 text-blue-300 border-blue-700'
-                : 'bg-gray-800 text-gray-400 border-gray-600'
+                ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
+                : 'bg-slate-500/10 text-slate-400 border-slate-600/40'
             }`}>
               {isConfigured ? 'API CONFIGURED' : 'NOT CONFIGURED'}
             </span>
