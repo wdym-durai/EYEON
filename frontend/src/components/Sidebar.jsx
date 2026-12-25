@@ -17,7 +17,7 @@ export default function Sidebar({ activePage, onNavigate }) {
   return (
     <aside className={`flex-shrink-0 h-screen bg-sg-panel border-r border-sg-border flex flex-col transition-all duration-200 ${collapsed ? 'w-14' : 'w-56'}`}>
 
-      {/* EYEON Logo */}
+      {/* EYE ON Logo */}
       <div className="flex items-center gap-3 px-4 py-4 border-b border-sg-border min-h-[60px]">
         {/* Eye icon mark */}
         <div className="w-7 h-7 rounded-lg bg-cyan-600 flex items-center justify-center flex-shrink-0 shadow-glow-cyan flex-shrink-0">
@@ -28,7 +28,7 @@ export default function Sidebar({ activePage, onNavigate }) {
         </div>
         {!collapsed && (
           <div className="overflow-hidden">
-            <div className="text-sm font-bold text-white leading-tight tracking-widest">EYEON</div>
+            <div className="text-sm font-bold text-white leading-tight tracking-widest">EYE ON</div>
             <div className="text-xs text-sg-muted leading-tight">Incident Intelligence</div>
           </div>
         )}

@@ -1,5 +1,5 @@
 /**
- * useAppState — central shared state hook for EYEON
+ * useAppState — central shared state hook for EYE ON
  *
  * Owns: incidents, logs, toasts, demo mode
  * All pages read from and write to this single source of truth.

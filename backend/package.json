@@ -1,7 +1,7 @@
 {
-  "name": "sentinelgrid-backend",
+  "name": "eyeon-backend",
   "version": "1.0.0",
-  "description": "SentinelGrid backend API — Node.js + Express",
+  "description": "EYE ON backend API — Node.js + Express",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

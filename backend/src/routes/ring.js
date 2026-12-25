@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Ring Developer API Routes
+ * EYE ON — Ring Developer API Routes
  *
  * Implements the one-way (Ring-driven) account linking flow required by the
  * Ring Developer Console. This is the standard flow for all Ring AppStore apps.
@@ -133,7 +133,7 @@ router.get('/status', (req, res) => {
 //
 // App Homepage URL — registered in the Ring Developer Console.
 // Ring directs users here after account linking is complete.
-// Redirects to the SentinelGrid dashboard.
+// Redirects to the EYE ON dashboard.
 // ─────────────────────────────────────────────────────────────────────────────
 router.get('/home', (req, res) => {
   res.redirect(RING_APP_HOMEPAGE_URL);
@@ -290,7 +290,7 @@ router.get('/account-link', (req, res) => {
 
   // ── No nonce/time params — Partner-Initiated entry point ──────────────────
   // If the user arrives at this URL directly without Ring's params (e.g. from
-  // the SentinelGrid dashboard "Connect Ring" button), initiate Partner-Initiated
+  // the EYE ON dashboard "Connect Ring" button), initiate Partner-Initiated
   // flow if configured, otherwise show an informational page.
   if (!nonce || !time) {
     const missing = getMissingVarNames({ RING_CLIENT_ID, RING_REDIRECT_URI });
@@ -299,13 +299,13 @@ router.get('/account-link', (req, res) => {
       return res.redirect('/ring/partner-link');
     }
     return res.status(200).send(`
-      <html><head><title>SentinelGrid — Ring Account Link</title></head>
+      <html><head><title>EYE ON — Ring Account Link</title></head>
       <body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:20px">
-        <h2>🛡️ SentinelGrid — Ring Integration</h2>
+        <h2>🛡️ EYE ON — Ring Integration</h2>
         <p>This page handles Ring account linking.</p>
-        <p>To link your Ring account, install the SentinelGrid app from the Ring AppStore.
+        <p>To link your Ring account, install the EYE ON app from the Ring AppStore.
         Ring will redirect you here automatically.</p>
-        <p><a href="/">Return to SentinelGrid Dashboard</a></p>
+        <p><a href="/">Open EYE ON Dashboard</a></p>
       </body></html>`);
   }
 
@@ -349,15 +349,15 @@ router.get('/account-link', (req, res) => {
   // NOTE: In production, this page would show a full login form.
   res.send(`
     <html>
-      <head><title>SentinelGrid — Connect Ring Account</title></head>
+      <head><title>EYE ON — Connect Ring Account</title></head>
       <body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:20px">
-        <h2>🛡️ Connect Ring Account to SentinelGrid</h2>
-        <p>A Ring account is ready to be linked to SentinelGrid.</p>
-        <p>By confirming, you allow SentinelGrid to receive motion alerts
+        <h2>🛡️ Connect Ring Account to EYE ON</h2>
+        <p>A Ring account is ready to be linked to EYE ON.</p>
+        <p>By confirming, you allow EYE ON to receive motion alerts
            from your Ring devices for the monitoring dashboard.</p>
         <hr>
         <p style="font-size:0.85em;color:#555">
-          ⚠️ SentinelGrid is a prototype monitoring tool. Events flagged by Ring
+          ⚠️ EYE ON is a prototype monitoring tool. Events flagged by Ring
           devices require human verification. No automatic action will be taken.
         </p>
         <form method="POST" action="/ring/account-link/confirm">
@@ -546,12 +546,12 @@ router.post('/account-link/confirm', async (req, res) => {
   // Return safe confirmation — no tokens in response
   res.send(`
     <html>
-      <head><title>SentinelGrid — Ring Linked</title></head>
+      <head><title>EYE ON — Ring Linked</title></head>
       <body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:20px">
         <h2>✅ Ring Account Linked Successfully</h2>
-        <p>Your Ring devices are now connected to SentinelGrid.</p>
+        <p>Your Ring devices are now connected to EYE ON.</p>
         <p>Motion events detected by your Ring devices will appear on the
-           SentinelGrid dashboard for human verification.</p>
+           EYE ON dashboard for human verification.</p>
         <p><strong>Account ID:</strong> ${escapeHtml(matchedToken.accountId)}</p>
         <hr>
         <p style="font-size:0.8em;color:#666">
@@ -559,7 +559,7 @@ router.post('/account-link/confirm', async (req, res) => {
           Events flagged by Ring devices require human operator verification.
           No automatic action is taken.
         </p>
-        <p><a href="${escapeHtml(RING_APP_HOMEPAGE_URL)}">Open SentinelGrid Dashboard →</a></p>
+        <p><a href="${escapeHtml(RING_APP_HOMEPAGE_URL)}">Open EYE ON Dashboard →</a></p>
       </body>
     </html>`);
 });
@@ -628,12 +628,12 @@ router.get('/callback', async (req, res) => {
   if (error) {
     console.warn(`[Ring] Callback error: ${error} — ${error_description}`);
     return res.status(400).send(`
-      <html><head><title>SentinelGrid — Ring Linking Failed</title></head>
+      <html><head><title>EYE ON — Ring Linking Failed</title></head>
       <body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:20px">
         <h2>Ring Account Linking Failed</h2>
         <p><strong>Error:</strong> ${escapeHtml(error)}</p>
         <p>${escapeHtml(error_description || '')}</p>
-        <p><a href="/">Return to SentinelGrid</a></p>
+        <p><a href="/">Return to EYE ON</a></p>
       </body></html>`);
   }
 
@@ -745,17 +745,17 @@ router.get('/callback', async (req, res) => {
 
   res.send(`
     <html>
-      <head><title>SentinelGrid — Ring Linked</title></head>
+      <head><title>EYE ON — Ring Linked</title></head>
       <body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:20px">
         <h2>✅ Ring Account Linked</h2>
-        <p>Your Ring account has been connected to SentinelGrid.</p>
+        <p>Your Ring account has been connected to EYE ON.</p>
         <p><strong>Account ID:</strong> ${escapeHtml(accountId)}</p>
         <hr>
         <p style="font-size:0.8em;color:#666">
           PROTOTYPE: account_identifier is a static placeholder.
           Events require human operator verification. No automatic action is taken.
         </p>
-        <p><a href="${escapeHtml(RING_APP_HOMEPAGE_URL)}">Open SentinelGrid Dashboard →</a></p>
+        <p><a href="${escapeHtml(RING_APP_HOMEPAGE_URL)}">Open EYE ON Dashboard →</a></p>
       </body>
     </html>`);
 });
@@ -854,7 +854,7 @@ function ringWebhookHandler(req, res) {
 // ─────────────────────────────────────────────────────────────────────────────
 // handleMotionEvent
 //
-// Creates a SentinelGrid incident from a verified Ring motion_detected event.
+// Creates an EYE ON incident from a verified Ring motion_detected event.
 // A Ring motion event is a predefined safety-related trigger.
 // It does NOT automatically indicate a crime has occurred.
 // Incident is OPEN and requires human operator verification.
@@ -924,7 +924,7 @@ router.get('/devices', async (req, res) => {
     return res.json({
       success: false,
       linked: false,
-      message: 'Ring account not currently linked to SentinelGrid.',
+      message: 'Ring account not currently linked to EYE ON.',
       devices: [],
     });
   }

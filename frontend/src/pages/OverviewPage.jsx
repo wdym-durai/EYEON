@@ -90,7 +90,7 @@ export default function OverviewPage({ incidents, loading, onNavigate, onStartDe
       {/* Hero header */}
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-sg-text tracking-tight">EYEON</h2>
+          <h2 className="text-2xl font-bold text-sg-text tracking-tight">EYE ON</h2>
           <p className="text-sm text-sg-muted mt-0.5">AI-Powered Public Safety &amp; Incident Intelligence · <span className="text-sg-subtle">Situational awareness. Human-led response.</span></p>
           <div className="mt-2">
             <Badge variant="mock">LOCAL MOCK MODE — DEMO DATA</Badge>
@@ -215,7 +215,7 @@ export default function OverviewPage({ incidents, loading, onNavigate, onStartDe
 
       {/* Disclaimer */}
       <div className="text-xs text-sg-subtle bg-sg-panel border border-sg-border rounded-lg px-4 py-3 leading-relaxed">
-        ⚠ EYEON flags predefined safety-related events for <strong className="text-sg-muted">human verification only</strong>.
+        ⚠ EYE ON flags predefined safety-related events for <strong className="text-sg-muted">human verification only</strong>.
         It does not automatically determine criminal activity, dispatch emergency services, or guarantee crime prevention.
         All data shown is simulated for demonstration purposes.
       </div>

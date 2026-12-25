@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Amazon S3 Service
+ * EYE ON — Amazon S3 Service
  *
  * STATUS: STUBBED — Not connected to AWS yet.
  *

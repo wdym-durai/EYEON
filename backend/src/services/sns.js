@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Amazon SNS Service
+ * EYE ON — Amazon SNS Service
  *
  * STATUS: STUBBED — Not connected to AWS yet.
  *
@@ -42,7 +42,7 @@ async function publishAlert(incident) {
   }
 
   const message = [
-    '🚨 SentinelGrid — New Incident Alert',
+    '🚨 EYE ON — New Incident Alert',
     '─────────────────────────────────────',
     `ID:        ${incident.id}`,
     `Title:     ${incident.title}`,
@@ -57,7 +57,7 @@ async function publishAlert(incident) {
 
   const command = new PublishCommand({
     TopicArn: TOPIC_ARN,
-    Subject: `[SentinelGrid] ${incident.severity} Alert — ${incident.title}`,
+    Subject: `[EYE ON] ${incident.severity} Alert — ${incident.title}`,
     Message: message,
   });
 

@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — In-Memory Mock Data Store
+ * EYE ON — In-Memory Mock Data Store
  *
  * This file acts as a temporary "database" while AWS is not connected.
  * All incidents are stored in a simple JavaScript array in memory.

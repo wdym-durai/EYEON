@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Amazon DynamoDB Service
+ * EYE ON — Amazon DynamoDB Service
  *
  * STATUS: STUBBED — Not connected to AWS yet.
  *

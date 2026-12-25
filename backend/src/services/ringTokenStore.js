@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Ring Token Store (server-side, in-memory)
+ * EYE ON — Ring Token Store (server-side, in-memory)
  *
  * Stores OAuth tokens issued by Ring's authorization server securely
  * on the backend only. Tokens are NEVER returned to the frontend or

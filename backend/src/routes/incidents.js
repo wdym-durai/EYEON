@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Incident Routes
+ * EYE ON — Incident Routes
  *
  * These are the API endpoints the frontend calls.
  * Each route checks the USE_AWS flag:

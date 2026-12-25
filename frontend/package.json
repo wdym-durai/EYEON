@@ -1,7 +1,7 @@
 {
-  "name": "eyeon-frontend",
+  "name": "eye-on-frontend",
   "version": "1.0.0",
-  "description": "SentinelGrid control-room dashboard — React + Vite",
+  "description": "EYE ON control-room dashboard — React + Vite",
   "type": "module",
   "scripts": {
     "dev": "vite",

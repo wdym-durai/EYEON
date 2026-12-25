@@ -1,14 +1,14 @@
-# EYEON
+# EYE ON
 
 A public-space safety monitoring prototype that uses the Ring Partner API to flag predefined potentially concerning events and route them to human reviewers via a real-time control-room dashboard.
 
-> ⚠️ **Prototype disclaimer.** EYEON flags predefined safety-related events for human verification. It does **not** automatically determine that a crime has occurred, does **not** dispatch emergency services, and makes **no** guarantee of crime detection or prevention. All flagged events require review by a human monitoring operator.
+> ⚠️ **Prototype disclaimer.** EYE ON flags predefined safety-related events for human verification. It does **not** automatically determine that a crime has occurred, does **not** dispatch emergency services, and makes **no** guarantee of crime detection or prevention. All flagged events require review by a human monitoring operator.
 
 ---
 
 ## What It Does
 
-EYEON connects to the Ring Partner API (Amazon Vision API) and:
+EYE ON connects to the Ring Partner API (Amazon Vision API) and:
 
 1. Receives real-time motion events from linked Ring devices via HMAC-signed webhooks
 2. Normalises each event into a reviewable incident with severity, location, and evidence metadata
@@ -22,7 +22,7 @@ An **Event Simulator** (clearly labelled `[PROTOTYPE] SIMULATED / PROTOTYPE FUNC
 
 ## Why It Matters
 
-Traditional monitoring infrastructure requires constant human attention to camera feeds. EYEON demonstrates how Ring's event-driven API can surface predefined safety signals to monitoring personnel, reduce missed alerts, and ensure every event has a human decision attached to it — not an automated one.
+Traditional monitoring infrastructure requires constant human attention to camera feeds. EYE ON demonstrates how Ring's event-driven API can surface predefined safety signals to monitoring personnel, reduce missed alerts, and ensure every event has a human decision attached to it — not an automated one.
 
 ---
 
@@ -38,7 +38,7 @@ Traditional monitoring infrastructure requires constant human attention to camer
 | Ring API integration layer | ✅ Real |
 | Ring OAuth one-way account linking | ✅ Real |
 | Ring webhook receiver with HMAC-SHA256 verification | ✅ Real |
-| Ring device motion event → EYEON incident | ✅ Real |
+| Ring device motion event → EYE ON incident | ✅ Real |
 | Ring integration status panel in dashboard | ✅ Real |
 | Event simulator for demo purposes | 🟡 Simulated (clearly labelled) |
 | Evidence images | 🟡 Simulated SVGs (clearly labelled) |
@@ -53,7 +53,7 @@ Ring devices (motion events)
         │
         ▼ HMAC-signed webhook POST
 ┌───────────────────────────────────────┐
-│  EYEON Backend (Node.js/Express)│
+│  EYE ON Backend (Node.js/Express)│
 │                                        │
 │  POST /ring/token-exchange  ← Ring     │
 │  GET  /ring/account-link    ← Ring     │
@@ -68,7 +68,7 @@ Ring devices (motion events)
         │
         ▼ REST API (polling + actions)
 ┌───────────────────────────────────────┐
-│  EYEON Frontend (React/Vite)    │
+│  EYE ON Frontend (React/Vite)    │
 │                                        │
 │  Control-room dashboard                │
 │  ├── Ring Integration Status Panel     │
@@ -88,7 +88,7 @@ Ring devices (motion events)
 
 ## Ring Integration
 
-EYEON integrates with the **Ring Partner API (Amazon Vision API)**.
+EYE ON integrates with the **Ring Partner API (Amazon Vision API)**.
 
 | Component | Detail |
 |---|---|
@@ -155,7 +155,7 @@ RING_APP_HOMEPAGE_URL=
 # AWS (optional — stubbed by default)
 USE_AWS=false
 AWS_REGION=us-east-1
-DYNAMODB_TABLE_NAME=EYEONIncidents
+DYNAMODB_TABLE_NAME=SentinelGridIncidents
 S3_BUCKET_NAME=sentinelgrid-evidence
 SNS_TOPIC_ARN=
 ```
@@ -177,7 +177,7 @@ SNS_TOPIC_ARN=
 
 ## Demo Flow
 
-1. Open the EYEON dashboard
+1. Open the EYE ON dashboard
 2. Observe the **Ring Integration** panel in the left column showing API configuration status
 3. Observe the **Incident Feed** (pre-seeded with mock incidents in local mode)
 4. In the **[PROTOTYPE] Event Simulator**, select an event type and click **Trigger Simulated Event**
@@ -197,7 +197,7 @@ When Ring account linking is complete and a real Ring device triggers a motion e
 
 ## Hackathon Update
 
-EYEON was built for the **Amazon Developer Hackathon 2026 — Ring track**.
+EYE ON was built for the **Amazon Developer Hackathon 2026 — Ring track**.
 
 Key work completed during the hackathon:
 
@@ -214,7 +214,7 @@ Key work completed during the hackathon:
 
 ## Safety / Prototype Disclaimer
 
-EYEON is a prototype. It:
+EYE ON is a prototype. It:
 
 - **Flags** predefined safety-related events for human verification
 - **Does not** automatically determine that a crime has occurred

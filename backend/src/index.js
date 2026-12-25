@@ -1,5 +1,5 @@
 /**
- * SentinelGrid — Backend Entry Point
+ * EYE ON — Backend Entry Point
  *
  * This is the main file that starts the Express server.
  * It runs on http://localhost:3001
@@ -86,7 +86,7 @@ app.use('/incidents', incidentRoutes);   // existing incident CRUD — unchanged
 app.get('/health', (req, res) => {
   res.json({
     status:    'ok',
-    message:   'SentinelGrid backend is running',
+    message:   'EYE ON backend is running',
     mode:      process.env.USE_AWS === 'true' ? 'AWS Mode' : 'Local Mock Mode',
     timestamp: new Date().toISOString(),
   });
@@ -95,7 +95,7 @@ app.get('/health', (req, res) => {
 // ── Start server ──────────────────────────────────────────────────────────────
 app.listen(PORT, '0.0.0.0', () => {
   console.log('');
-  console.log('🟢 SentinelGrid Backend is running');
+  console.log('🟢 EYE ON Backend is running');
   console.log(`   URL:  http://localhost:${PORT}`);
   console.log(`   Mode: ${process.env.USE_AWS === 'true' ? '✅ AWS Mode' : '🟡 Local Mock Mode (no AWS)'}`);
   console.log('');
