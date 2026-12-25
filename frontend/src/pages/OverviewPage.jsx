@@ -77,12 +77,12 @@ function RecentIncidentRow({ incident, onSelect }) {
 
 export default function OverviewPage({ incidents, loading, onNavigate, onStartDemo, demoRunning }) {
   const [selectedMapIncident, setSelectedMapIncident] = useState(null);
+  const mapIncident = selectedMapIncident ?? incidents.find(i => i.location?.lat);
 
   const open      = incidents.filter(i => i.status === 'OPEN').length;
   const verified  = incidents.filter(i => i.status === 'VERIFIED').length;
   const dismissed = incidents.filter(i => i.status === 'DISMISSED').length;
   const review    = incidents.filter(i => i.status === 'UNDER_REVIEW').length;
-  const mapIncident = selectedMapIncident ?? incidents.find(i => i.location?.lat);
 
   return (
     <div className="flex flex-col gap-5 p-5 page-enter">
@@ -140,8 +140,34 @@ export default function OverviewPage({ incidents, loading, onNavigate, onStartDe
               </div>
             </CardHeader>
             <CardBody className="p-0">
-              {mapIncident?.location?.lat ? (
-                <MapView location={mapIncident.location} />
+              {incidents.some(i => i.location?.lat) ? (
+                <>
+                  <MapView
+                    incidents={incidents}
+                    onSelect={(inc) => setSelectedMapIncident(inc)}
+                    center={mapIncident?.location?.lat
+                      ? [Number(mapIncident.location.lat), Number(mapIncident.location.lng)]
+                      : undefined}
+                  />
+                  {/* Selected-marker detail strip */}
+                  {selectedMapIncident && (
+                    <div className="flex items-center gap-2 px-4 py-2 border-t border-sg-border/70 text-xs">
+                      <Badge variant={selectedMapIncident.severity?.toLowerCase() ?? 'low'}>
+                        {selectedMapIncident.severity}
+                      </Badge>
+                      <span className="text-sg-text font-medium truncate">{selectedMapIncident.title}</span>
+                      <span className="text-sg-muted truncate hidden md:inline">
+                        {selectedMapIncident.location?.label}
+                      </span>
+                      <button
+                        onClick={() => onNavigate('incidents')}
+                        className="ml-auto text-cyan-300 hover:text-cyan-200 underline underline-offset-2 flex-shrink-0"
+                      >
+                        Open in Incident Center
+                      </button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="h-60 flex items-center justify-center text-sg-muted text-sm">
                   No location data available

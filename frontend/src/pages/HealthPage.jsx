@@ -46,7 +46,13 @@ export default function HealthPage({ backendMode }) {
 
   useEffect(() => { checkRing(); }, []);
 
-  const isLive = backendMode !== 'unreachable' && backendMode !== 'connecting...';
+  // Honest connectivity semantics:
+  //   'local mock' means the backend health probe FAILED and the app is
+  //   serving from the Local Mock Mode adapter — not a healthy backend.
+  const mode = String(backendMode || '').toLowerCase();
+  const isConnecting = mode === 'connecting...';
+  const isLocalMock = mode === 'local mock' || mode === 'unreachable';
+  const isLive = !isConnecting && !isLocalMock;
 
   return (
     <div className="flex flex-col gap-5 p-5 page-enter">
@@ -64,9 +70,9 @@ export default function HealthPage({ backendMode }) {
           <CardHeader><CardTitle>Core Services</CardTitle></CardHeader>
           <CardBody className="p-0 px-4">
             <HealthRow label="Frontend"       value="OK"           status="ok"    detail="React / Vite — running" />
-            <HealthRow label="Backend API"    value={isLive ? 'OK' : 'UNREACHABLE'} status={isLive ? 'ok' : 'error'} detail={`${BACKEND}/health`} />
-            <HealthRow label="Backend Mode"   value={backendMode.toUpperCase()} status={backendMode === 'AWS Mode' ? 'ok' : 'mock'} detail="Reported by /health" />
-            <HealthRow label="Incident API"   value={isLive ? 'OK' : 'UNKNOWN'}   status={isLive ? 'ok' : 'unknown'} detail="GET /incidents" />
+            <HealthRow label="Backend API"    value={isConnecting ? 'CHECKING' : isLive ? 'OK' : 'OFFLINE — LOCAL MOCK'} status={isConnecting ? 'unknown' : isLive ? 'ok' : 'mock'} detail={`${BACKEND}/health`} />
+            <HealthRow label="Backend Mode"   value={isConnecting ? 'CONNECTING' : isLive ? backendMode.toUpperCase() : 'LOCAL MOCK MODE'} status={mode === 'aws mode' ? 'ok' : 'mock'} detail={isLive ? 'Reported by /health' : 'Backend unreachable — Local Mock Mode adapter active'} />
+            <HealthRow label="Incident API"   value={isConnecting ? 'CHECKING' : isLive ? 'OK' : 'LOCAL MOCK'} status={isConnecting ? 'unknown' : isLive ? 'ok' : 'mock'} detail={isLive ? 'GET /incidents' : 'Incidents created and persisted locally'} />
             <HealthRow label="Webhook Endpoint" value="READY"       status="ok"    detail="POST /ring/webhook — HMAC verified" />
           </CardBody>
         </Card>

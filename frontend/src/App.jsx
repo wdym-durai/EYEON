@@ -45,7 +45,10 @@ export default function App() {
   useEffect(() => {
     fetchHealth();
     fetchIncidents();
-    const id = setInterval(fetchIncidents, 10_000);
+    const id = setInterval(() => {
+      fetchIncidents();
+      fetchHealth(); // keep connectivity status honest over time
+    }, 10_000);
     return () => clearInterval(id);
   }, [fetchHealth, fetchIncidents]);
 
